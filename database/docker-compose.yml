@@ -1,0 +1,22 @@
+services:
+  mariadb:
+    image: mariadb:11.4
+    container_name: agrolagos_mariadb
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: root_dev
+      MARIADB_DATABASE: agrolagos_arrendamiento
+      MARIADB_USER: agrolagos
+      MARIADB_PASSWORD: agrolagos_dev
+    ports:
+      - "3306:3306"
+    volumes:
+      - agrolagos_mariadb_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mariadb-admin ping -h 127.0.0.1 -uagrolagos -pagrolagos_dev --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  agrolagos_mariadb_data:

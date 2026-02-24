@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cotizador de Arrendamiento</title>
+
+  <style>
+/* === ESTILOS EXISTENTES (SIN CAMBIOS) === */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f6f7f9;
+  padding: 40px;
+}
+
+.container {
+  width: 420px;
+  background: white;
+  padding: 32px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+  text-align: center;
+}
+
+h2 {
+  margin-bottom: 24px;
+  font-weight: 600;
+  color: #111;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 6px;
+  text-align: left;
+  width: 80%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+input {
+  width: 80%;
+  padding: 10px;
+  font-size: 14px;
+  border-radius: 8px; 
+  border: 1px solid #e2e2e2;
+  background: #fafafa;
+  transition: 0.2s;
+  display: block;
+  margin: 0 auto;
+}
+
+input:focus {
+  outline: none;
+  border-color: #111;
+  background: white;
+}
+
+button {
+  width: 80%;
+  margin-top: 18px;
+  padding: 12px;
+  background: #111;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #333;
+}
+
+.result {
+  margin-top: 22px;
+  padding: 18px;
+  background: #fafafa;
+  border-radius: 10px;
+  border: 1px solid #eee;
+  width: 85%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.result div {
+  display: flex;
+  justify-content: space-between;
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+.result span {
+  font-weight: 600;
+  color: #111;
+}
+
+/* Layout */
+.layout {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 30px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Tabla */
+.tabla-card {
+  width: 520px;
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+}
+
+.tabla-card h3 {
+  margin-bottom: 10px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.tabla-scroll {
+  max-height: 260px;
+  overflow-y: auto;
+  border: 1px solid #eee;
+  border-radius: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+th, td {
+  padding: 8px;
+  text-align: right;
+  border-bottom: 1px solid #eee;
+}
+
+th {
+  background: #fafafa;
+  text-align: center;
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+}
+
+td:first-child,
+th:first-child {
+  text-align: center;
+}
+
+/* Botones de plazo */
+.plazos {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.plazo-btn {
+  width: 60px;
+  padding: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background: #373131;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
+  color: white;
+}
+
+.plazo-btn:hover {
+  background: #eee;
+  color: black;
+}
+
+.plazo-btn.active {
+  background: #111;
+  color: white;
+  border-color: #111;
+}
+
+.btn-pdf {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 10px;
+  background: #444;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn-pdf:hover {
+  background: #222;
+}
+
+.acciones-exportar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.acciones-exportar .btn-pdf {
+  width: 50%;
+  margin-bottom: 0;
+}
+
+/* === NUEVO BLOQUE DE DATOS === */
+.datos-cotizacion {
+  margin-bottom: 20px;
+}
+
+.fila {
+  display: flex;
+  gap: 10px;
+}
+
+.fila div {
+  flex: 1;
+}
+
+.bloque {
+  margin-top: 15px;
+  padding: 12px;
+  background: #fafafa;
+  border-radius: 8px;
+  border: 1px solid #eee;
+}
+
+.bloque h4 {
+  margin: 0 0 8px 0;
+  font-size: 13px;
+  color: #111;
+}
+
+/* Columna derecha en vertical */
+.right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.vehiculo-img {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.vehiculo-img img {
+  width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #f3f4f6;
+  padding: 10px;
+}
+
+/* ====== NUEVO: LOGO ====== */
+.logo-agrolagos{
+  display:flex;
+  justify-content:center;
+  margin-bottom:14px;
+}
+.logo-agrolagos img{
+  width:220px;
+  max-width:70%;
+  height:auto;
+  object-fit:contain;
+}
+
+/* ====== NUEVO: RESULTADO EN COLUMNA DERECHA ====== */
+.result.right-result{
+  width:100%;
+  margin-top:14px;
+}
+  </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+  <!-- COLUMNA IZQUIERDA -->
+  <div class="container">
+
+    <!-- LOGO -->
+    <div class="logo-agrolagos">
+      <img src="images/Logo AgroLagos.png" alt="Logo AgroLagos">
+    </div>
+
+    <h2>Cotizador de Arrendamiento</h2>
+
+    <!-- DATOS GENERALES -->
+    <div class="datos-cotizacion">
+      <div class="fila">
+        <div>
+          <label>Fecha</label>
+          <input type="date" id="fecha" value="2026-02-10">
+        </div>
+        <div>
+          <label>Folio de cotización</label>
+          <input type="text" id="folio" value="1">
+        </div>
+      </div>
+
+      <div class="bloque">
+        <h4>Datos del arrendador</h4>
+        <label>Nombre o razón social</label>
+        <input type="text" id="arrendadorNombre" value="Ejemplo">
+
+        <label>RFC</label>
+        <input type="text" id="arrendadorRFC" value="1234">
+      </div>
+
+      <div class="bloque">
+        <h4>Datos del arrendatario</h4>
+        <label>Nombre o razón social</label>
+        <input type="text" id="arrendatarioNombre" value="Ejemplo 2">
+
+        <label>RFC</label>
+        <input type="text" id="arrendatarioRFC" value="2134">
+      </div>
+    </div>
+
+    <!-- COTIZADOR -->
+    <label>Valor del coche</label>
+    <input type="number" id="valorCoche" value="460900">
+
+    <label>Seguro anual y gastos</label>
+    <input type="number" id="seguro" value="60000">
+
+    <label>Precio nuestro (flujo inicial)</label>
+    <input type="number" id="precioNuestro" value="440928.86">
+
+    <label>Plazo (meses)</label>
+    <div class="plazos">
+      <button type="button" class="plazo-btn active" onclick="seleccionarPlazo(18, this)">18</button>
+      <button type="button" class="plazo-btn" onclick="seleccionarPlazo(24, this)">24</button>
+      <button type="button" class="plazo-btn" onclick="seleccionarPlazo(36, this)">36</button>
+      <button type="button" class="plazo-btn" onclick="seleccionarPlazo(48, this)">48</button>
+    </div>
+    <input type="hidden" id="plazo" value="18">
+
+    <label>Tasa anual (%)</label>
+    <input type="number" id="tasaAnual" step="0.01" value="12">
+
+    <label>Valor residual (%)</label>
+    <input type="number" id="residual" step="0.01" value="0">
+
+    <button onclick="calcular()">Calcular</button>
+
+    <!-- (RESULTADO REMOVIDO DE AQUÍ) -->
+
+  </div>
+
+  <!-- COLUMNA DERECHA -->
+  <div class="right-column">
+
+    <!-- DATOS DEL VEHÍCULO -->
+    <div class="tabla-card">
+      <h3>Descripción del equipo</h3>
+
+      <!-- Imagen del vehículo -->
+      <div class="vehiculo-img">
+        <img id="imagenVehiculo" src="" alt="Imagen del vehículo" style="display:none;">
+      </div>
+
+      <!-- Cargar imagen -->
+      <label>Cargar imagen del vehículo</label>
+      <input type="file" id="inputImagen" accept="image/*" onchange="cargarImagen(event)">
+
+      
+
+      <div class="bloque">
+        <label>Tipo</label>
+        <input type="text" id="tipoEquipo" value="Sedan">
+
+        <label>Modelo</label>
+        <input type="text" id="modeloEquipo" value="Virtus">
+
+        <label>Versión</label>
+        <input type="text" id="versionEquipo" value="Comfort">
+      </div>
+    </div>
+<!-- RESULTADOS ABAJO DE LA IMAGEN -->
+      <div class="result right-result">
+        <div>Costo inicial <span id="costoInicial">$0</span></div>
+        <div>Tasa mensual <span id="tasaMensual">0%</span></div>
+        <div>Renta mensual <span id="renta">$0</span></div>
+        <div>TIR mensual <span id="tirMensual">0%</span></div>
+        <div>TIR anual <span id="tirAnual">0%</span></div>
+      </div>
+    <!-- TABLA DE PAGOS -->
+    <div class="tabla-card">
+      <h3>Tabla de pagos</h3>
+      <div class="acciones-exportar">
+        <button class="btn-pdf" onclick="exportarPDF()">Exportar a PDF</button>
+        <button class="btn-pdf" onclick="exportarExcel()">Exportar a Excel</button>
+      </div>
+      
+
+      <div class="tabla-scroll">
+        <table id="tablaPagos">
+          <thead>
+            <tr>
+              <th>Periodo</th>
+              <th>Saldo inicial</th>
+              <th>Interés</th>
+              <th>Capital</th>
+              <th>Renta</th>
+              <th>Saldo final</th>
+              <th>Residual</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
